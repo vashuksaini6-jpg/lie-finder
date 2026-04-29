@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7438784974692214" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Lie Finder - 100 Levels</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#1a0a1a;color:#fff;min-height:100vh;overflow-x:hidden;position:relative;}
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.particle{position:absolute;border-radius:50%;pointer-events:none;animation:floatP linear infinite;}
+@keyframes floatP{0%{transform:translateY(100vh) rotate(0deg);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateY(-100vh) rotate(720deg);opacity:0;}}
+#homePage,#levelPage,#gamePage,#endPage{display:none;position:relative;z-index:1;min-height:100vh;}
+#homePage.active,#levelPage.active,#gamePage.active,#endPage.active{display:flex;flex-direction:column;align-items:center;}
+#homePage{justify-content:center;padding:20px;text-align:center;}
+
+.logo-container{position:relative;width:130px;height:130px;margin:0 auto 25px;}
+.logo-svg{width:130px;height:130px;animation:logoPulse 2.5s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(255,0,128,0.4)) drop-shadow(0 0 40px rgba(255,0,128,0.2));}
+@keyframes logoPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 20px rgba(255,0,128,0.4)) drop-shadow(0 0 40px rgba(255,0,128,0.2));}50%{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(255,0,128,0.6)) drop-shadow(0 0 60px rgba(255,0,128,0.3));}}
+
+.subtitle{font-size:12px;color:rgba(255,0,180,0.7);letter-spacing:5px;text-transform:uppercase;margin-bottom:6px;font-weight:600;}
+.title{font-size:36px;font-weight:900;background:linear-gradient(135deg,#ff0080,#ff44aa,#ff88cc,#ff0080);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;line-height:1.1;animation:titleShift 4s ease-in-out infinite;}
+@keyframes titleShift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.level-count{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:25px;letter-spacing:1px;}
+
+.play-btn{width:85px;height:85px;border-radius:50%;background:linear-gradient(135deg,#ff0080,#cc0066);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto 25px;box-shadow:0 0 30px rgba(255,0,128,0.4),0 6px 20px rgba(0,0,0,0.4);transition:all 0.3s;position:relative;overflow:hidden;}
+.play-btn::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.2),transparent 70%);animation:playGlow 2s ease-in-out infinite;}
+.play-btn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);animation:playSweep 3s ease-in-out infinite;}
+@keyframes playGlow{0%,100%{opacity:0.5;transform:scale(0.8);}50%{opacity:1;transform:scale(1.2);}}
+@keyframes playSweep{0%{left:-100%;}100%{left:200%;}}
+.play-btn:active{transform:scale(0.93);}
+.play-arrow{width:0;height:0;border-style:solid;border-width:16px 0 16px 30px;border-color:transparent transparent transparent #fff;margin-left:5px;}
+
+.stats-box{background:rgba(255,0,128,0.06);border:1px solid rgba(255,0,128,0.15);border-radius:16px;padding:14px 28px;display:flex;gap:28px;margin-bottom:18px;backdrop-filter:blur(5px);}
+.stat{text-align:center;}
+.stat-num{font-size:24px;font-weight:800;background:linear-gradient(135deg,#ff0080,#ff88cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-label{font-size:9px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;}
+
+.badge-text{font-size:11px;color:rgba(255,0,180,0.45);font-style:italic;margin-bottom:18px;}
+.home-links{display:flex;gap:20px;justify-content:center;margin-top:10px;}
+.home-links a{color:rgba(255,255,255,0.25);font-size:10px;text-decoration:none;}
+
+/* LEVEL PAGE */
+#levelPage{padding:15px;padding-top:65px;}
+.level-header{position:fixed;top:0;left:0;width:100%;background:rgba(26,10,26,0.95);backdrop-filter:blur(10px);padding:12px 15px;display:flex;align-items:center;z-index:10;border-bottom:1px solid rgba(255,0,128,0.1);}
+.back-btn{background:none;border:none;color:#ff0080;font-size:22px;cursor:pointer;padding:5px 10px;margin-right:10px;}
+.level-header-title{font-size:16px;font-weight:700;color:#fff;}
+
+.progress-section{width:100%;max-width:400px;margin:10px auto 20px;text-align:center;}
+.progress-bar-bg{width:100%;height:8px;background:rgba(255,0,128,0.1);border-radius:4px;overflow:hidden;margin-top:8px;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#ff0080,#ff88cc);border-radius:4px;transition:width 0.5s;}
+.progress-text{font-size:12px;color:rgba(255,255,255,0.45);}
+
+.levels-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:400px;margin:0 auto;padding-bottom:30px;}
+.level-btn{aspect-ratio:1;border-radius:13px;border:none;cursor:pointer;font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all 0.3s;position:relative;}
+.level-btn.completed{background:linear-gradient(135deg,#ff0080,#cc0066);color:#fff;box-shadow:0 3px 12px rgba(255,0,128,0.3);}
+.level-btn.completed::after{content:'⭐';position:absolute;top:3px;right:5px;font-size:10px;}
+.level-btn.current{background:linear-gradient(135deg,#ff0080,#ff44aa);color:#fff;box-shadow:0 0 22px rgba(255,0,128,0.5);animation:currentPulse 1.5s ease-in-out infinite;}
+@keyframes currentPulse{0%,100%{box-shadow:0 0 22px rgba(255,0,128,0.5);}50%{box-shadow:0 0 38px rgba(255,0,128,0.8);}}
+.level-btn.locked{background:rgba(255,0,128,0.05);color:rgba(255,255,255,0.18);cursor:not-allowed;}
+.lock-icon{font-size:10px;margin-top:2px;}
+
+/* GAME PAGE */
+#gamePage{padding:15px;padding-top:65px;}
+.game-header{position:fixed;top:0;left:0;width:100%;background:rgba(26,10,26,0.95);backdrop-filter:blur(10px);padding:12px 15px;display:flex;align-items:center;justify-content:space-between;z-index:10;border-bottom:1px solid rgba(255,0,128,0.1);}
+.game-back{background:none;border:none;color:#ff0080;font-size:22px;cursor:pointer;padding:5px;}
+.game-level-text{font-size:14px;font-weight:700;color:#fff;}
+.game-score{font-size:14px;font-weight:700;color:#ff88cc;}
+
+.timer-section{width:100%;max-width:400px;margin:15px auto 10px;}
+.timer-bar-bg{width:100%;height:10px;background:rgba(255,0,128,0.1);border-radius:5px;overflow:hidden;}
+.timer-bar-fill{height:100%;border-radius:5px;transition:width 0.1s linear;background:linear-gradient(90deg,#ff0080,#ff88cc);}
+.timer-bar-fill.warning{background:linear-gradient(90deg,#ff6600,#ff3300);}
+.timer-bar-fill.danger{background:linear-gradient(90deg,#ff0000,#cc0000);animation:dangerPulse 0.3s ease-in-out infinite;}
+@keyframes dangerPulse{0%,100%{opacity:1;}50%{opacity:0.6;}}
+.timer-text{text-align:center;font-size:16px;font-weight:800;color:#ff0080;margin-top:6px;}
+.timer-text.warning{color:#ff6600;}
+.timer-text.danger{color:#ff0000;}
+
+.statement-card{width:100%;max-width:400px;margin:20px auto;background:rgba(255,0,128,0.05);border:1px solid rgba(255,0,128,0.1);border-radius:22px;padding:30px 22px;text-align:center;position:relative;overflow:hidden;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.statement-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,0,128,0.03),transparent 70%);pointer-events:none;}
+.s-number{font-size:10px;color:rgba(255,0,180,0.5);text-transform:uppercase;letter-spacing:3px;margin-bottom:12px;}
+.s-emoji{font-size:50px;margin-bottom:15px;}
+.s-text{font-size:19px;font-weight:700;line-height:1.5;color:#fff;}
+
+.tf-buttons{display:flex;gap:15px;max-width:400px;margin:20px auto;width:100%;}
+.tf-btn{flex:1;padding:20px;border-radius:16px;border:none;cursor:pointer;font-size:18px;font-weight:800;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;overflow:hidden;}
+.tf-btn:active{transform:scale(0.95);}
+.tf-btn.true-btn{background:rgba(0,204,102,0.1);border:2px solid rgba(0,204,102,0.25);color:#00cc66;}
+.tf-btn.false-btn{background:rgba(255,0,80,0.1);border:2px solid rgba(255,0,80,0.25);color:#ff0050;}
+.tf-btn.true-btn:active{background:rgba(0,204,102,0.2);}
+.tf-btn.false-btn:active{background:rgba(255,0,80,0.2);}
+.tf-icon{font-size:28px;}
+.tf-label{font-size:14px;letter-spacing:2px;}
+.tf-btn.correct{animation:correctFlash 0.5s;border-color:#00ff88;background:rgba(0,204,102,0.25);}
+.tf-btn.wrong{animation:wrongShake 0.5s;border-color:#ff0000;background:rgba(255,0,0,0.2);}
+@keyframes correctFlash{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+@keyframes wrongShake{0%,100%{transform:translateX(0);}20%{transform:translateX(-8px);}40%{transform:translateX(8px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+
+.explanation-box{display:none;width:100%;max-width:400px;margin:15px auto;background:rgba(255,0,128,0.06);border:1px solid rgba(255,0,128,0.12);border-radius:16px;padding:18px;text-align:center;}
+.explanation-box.active{display:block;}
+.exp-title{font-size:14px;font-weight:700;color:#ff88cc;margin-bottom:6px;}
+.exp-text{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5;}
+.exp-next{margin-top:12px;background:linear-gradient(135deg,#ff0080,#cc0066);border:none;border-radius:12px;padding:12px 30px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.3s;}
+.exp-next:active{transform:scale(0.95);}
+
+/* POPUP */
+.popup-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);z-index:100;align-items:center;justify-content:center;padding:20px;}
+.popup-overlay.active{display:flex;}
+.popup-box{background:linear-gradient(135deg,#1f0d1f,#2a152a);border:1px solid rgba(255,0,128,0.2);border-radius:22px;padding:32px 25px;text-align:center;max-width:340px;width:100%;animation:popupIn 0.4s;}
+@keyframes popupIn{0%{transform:scale(0.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.popup-emoji{font-size:58px;margin-bottom:12px;}
+.popup-title{font-size:24px;font-weight:800;background:linear-gradient(135deg,#ff0080,#ff88cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:5px;}
+.popup-sub{font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:5px;}
+.popup-desc{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:5px;}
+.popup-rank{font-size:15px;font-weight:700;color:#ff88cc;margin-bottom:15px;}
+.popup-btn{width:100%;padding:14px;border-radius:13px;border:none;cursor:pointer;font-size:15px;font-weight:700;margin-bottom:8px;transition:all 0.3s;}
+.popup-btn:active{transform:scale(0.97);}
+.popup-btn.primary{background:linear-gradient(135deg,#ff0080,#cc0066);color:#fff;box-shadow:0 4px 15px rgba(255,0,128,0.3);}
+.popup-btn.secondary{background:rgba(255,0,128,0.08);color:#ff0080;border:1px solid rgba(255,0,128,0.2);}
+
+/* END PAGE */
+#endPage{justify-content:center;padding:20px;text-align:center;}
+.end-trophy{font-size:75px;margin-bottom:15px;animation:trophyBounce 1s ease-in-out infinite;}
+@keyframes trophyBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.end-title{font-size:30px;font-weight:900;background:linear-gradient(135deg,#ff0080,#ff88cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:5px;}
+.end-score{font-size:18px;font-weight:700;color:#ff88cc;margin-bottom:5px;}
+.end-rank{font-size:15px;color:rgba(255,255,255,0.5);margin-bottom:25px;}
+.end-btn{display:block;width:100%;max-width:300px;margin:5px auto;padding:14px;border-radius:13px;border:none;cursor:pointer;font-size:14px;font-weight:700;transition:all 0.3s;}
+.end-btn:active{transform:scale(0.97);}
+.end-btn.home{background:linear-gradient(135deg,#ff0080,#cc0066);color:#fff;box-shadow:0 4px 15px rgba(255,0,128,0.3);}
+.end-btn.other{background:rgba(255,0,128,0.08);color:#ff0080;border:1px solid rgba(255,0,128,0.2);}
+.more-games-title{font-size:11px;color:rgba(255,255,255,0.3);margin:18px 0 8px;text-transform:uppercase;letter-spacing:3px;}
+
+.music-toggle{position:fixed;bottom:15px;right:15px;background:rgba(255,0,128,0.12);border:1px solid rgba(255,0,128,0.2);border-radius:25px;padding:6px 14px;font-size:11px;color:#ff0080;cursor:pointer;z-index:50;display:none;}
+
+.ad-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:200;align-items:center;justify-content:center;flex-direction:column;}
+.ad-overlay.active{display:flex;}
+.ad-text{color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:15px;}
+.ad-placeholder{width:300px;height:250px;background:rgba(255,0,128,0.04);border:1px dashed rgba(255,0,128,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.15);font-size:12px;}
+.ad-skip{margin-top:15px;background:rgba(255,0,128,0.12);border:1px solid rgba(255,0,128,0.25);border-radius:10px;padding:10px 30px;color:#ff0080;font-size:13px;cursor:pointer;}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<!-- HOME PAGE -->
+<div id="homePage" class="active">
+<div class="logo-container">
+<svg class="logo-svg" viewBox="0 0 130 130" fill="none">
+<circle cx="65" cy="65" r="62" fill="url(#bgGrad6)" stroke="url(#borderGrad6)" stroke-width="2"/>
+<defs>
+<radialGradient id="bgGrad6" cx="35%" cy="35%"><stop offset="0%" stop-color="#ff44aa"/><stop offset="50%" stop-color="#cc0066"/><stop offset="100%" stop-color="#660033"/></radialGradient>
+<linearGradient id="borderGrad6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff88cc"/><stop offset="100%" stop-color="#ff0080"/></linearGradient>
+</defs>
+<circle cx="45" cy="50" r="22" fill="none" stroke="#00ff88" stroke-width="3" opacity="0.9"/>
+<path d="M35 50 L42 57 L55 40" stroke="#00ff88" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+</path>
+<circle cx="85" cy="50" r="22" fill="none" stroke="#ff4444" stroke-width="3" opacity="0.9"/>
+<path d="M76 41 L94 59 M94 41 L76 59" stroke="#ff4444" stroke-width="3.5" fill="none" stroke-linecap="round">
+<animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+</path>
+<circle cx="65" cy="95" r="12" fill="none" stroke="#ff88cc" stroke-width="2" opacity="0.6"/>
+<text x="65" y="99" text-anchor="middle" fill="#ff88cc" font-size="14" font-weight="bold" opacity="0.8">?</text>
+<path d="M53 95 L40 72" stroke="rgba(255,136,204,0.3)" stroke-width="1.5"/>
+<path d="M77 95 L90 72" stroke="rgba(255,136,204,0.3)" stroke-width="1.5"/>
+</svg>
+</div>
+<div class="subtitle">🔍 Can You Spot The Lie?</div>
+<div class="title">Lie Finder</div>
+<div class="level-count">100 Levels • 15 Sec Each</div>
+<button class="play-btn" onclick="startGame()"><div class="play-arrow"></div></button>
+<div class="stats-box">
+<div class="stat"><div class="stat-num" id="homeCompleted">0</div><div class="stat-label">Completed</div></div>
+<div class="stat"><div class="stat-num" id="homeTotal">100</div><div class="stat-label">Total</div></div>
+<div class="stat"><div class="stat-num" id="homeScore">0</div><div class="stat-label">Score</div></div>
+</div>
+<div class="badge-text">🤯 Not everything is what it seems!</div>
+<div class="home-links">
+<a href="privacy.html">Privacy Policy</a>
+<a href="about.html">About</a>
+</div>
+</div>
+
+<!-- LEVEL PAGE -->
+<div id="levelPage">
+<div class="level-header">
+<button class="back-btn" onclick="showHome()">←</button>
+<div class="level-header-title">Select Level</div>
+</div>
+<div class="progress-section">
+<div class="progress-text"><span id="progCount">0</span>/100 Completed</div>
+<div class="progress-bar-bg"><div class="progress-bar-fill" id="progBar" style="width:0%"></div></div>
+</div>
+<div class="levels-grid" id="levelsGrid"></div>
+</div>
+
+<!-- GAME PAGE -->
+<div id="gamePage">
+<div class="game-header">
+<button class="game-back" onclick="confirmExit()">←</button>
+<div class="game-level-text" id="gameLevelText">Level 1</div>
+<div class="game-score" id="gameScore">Score: 0</div>
+</div>
+<div class="timer-section">
+<div class="timer-bar-bg"><div class="timer-bar-fill" id="timerBar" style="width:100%"></div></div>
+<div class="timer-text" id="timerText">15</div>
+</div>
+<div class="statement-card">
+<div class="s-number" id="sNumber">Level 1 of 100</div>
+<div class="s-emoji" id="sEmoji">🔍</div>
+<div class="s-text" id="sText">Loading...</div>
+</div>
+<div class="tf-buttons" id="tfButtons">
+<button class="tf-btn true-btn" onclick="checkAnswer(true)">
+<div class="tf-icon">✅</div>
+<div class="tf-label">TRUE</div>
+</button>
+<button class="tf-btn false-btn" onclick="checkAnswer(false)">
+<div class="tf-icon">❌</div>
+<div class="tf-label">FALSE</div>
+</button>
+</div>
+<div class="explanation-box" id="expBox">
+<div class="exp-title" id="expTitle">Correct!</div>
+<div class="exp-text" id="expText">Explanation here</div>
+<button class="exp-next" id="expNext" onclick="goNext()">Next Level ➡️</button>
+</div>
+</div>
+
+<!-- END PAGE -->
+<div id="endPage">
+<div class="end-trophy">🏆</div>
+<div class="end-title">Lie Finder Complete!</div>
+<div class="end-score" id="endScore">Score: 0/100</div>
+<div class="end-rank" id="endRank">Master Detective</div>
+<button class="end-btn home" onclick="showHome()">🏠 Home</button>
+<div class="more-games-title">More Games</div>
+<button class="end-btn other" onclick="window.open('https://trickyourmind.vercel.app','_blank')">🧠 Trick Your Mind</button>
+<button class="end-btn other" onclick="window.open('https://as-you-like-my.vercel.app','_blank')">🤔 As You Like It</button>
+<button class="end-btn other" onclick="window.open('https://fact-or-clap.vercel.app','_blank')">📖 Fact or Cap</button>
+<button class="end-btn other" onclick="window.open('https://speedquiz.vercel.app','_blank')">⚡ Speed Quiz</button>
+<button class="end-btn other" onclick="window.open('https://throwyourbrain.vercel.app','_blank')">🧠 Throw Your Brain</button>
+</div>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+<div class="popup-box">
+<div class="popup-emoji" id="popupEmoji">🔍</div>
+<div class="popup-title" id="popupTitle">Nice!</div>
+<div class="popup-sub" id="popupSub">Level 1 Complete</div>
+<div class="popup-desc" id="popupDesc"></div>
+<div class="popup-rank" id="popupRank"></div>
+<button class="popup-btn primary" id="popupNext" onclick="nextLevel()">Next Level ➡️</button>
+<button class="popup-btn secondary" onclick="showLevels()">All Levels</button>
+</div>
+</div>
+
+<!-- AD OVERLAY -->
+<div class="ad-overlay" id="adOverlay">
+<div class="ad-text">Ad Break</div>
+<div class="ad-placeholder">Ad Loading...</div>
+<button class="ad-skip" onclick="closeAd()">Continue ➡️</button>
+</div>
+
+<!-- MUSIC TOGGLE -->
+<button class="music-toggle" id="musicToggle" onclick="toggleMusic()">🎵 Music ON</button>
+
+<script>
+var questions=[];
+questions[0]={s:"Honey never expires. Archaeologists have found 3000 year old honey that was still edible.",a:true,exp:"True! Honey has natural preservatives and low moisture content making it last thousands of years.",e:"🍯"};
+questions[1]={s:"Humans use only 10% of their brain.",a:false,exp:"False! We use virtually every part of our brain. Brain scans show activity throughout the entire brain.",e:"🧠"};
+questions[2]={s:"The Great Wall of China is visible from space with the naked eye.",a:false,exp:"False! It is too narrow to be seen from space without aid. This is a common myth.",e:"🏯"};
+questions[3]={s:"Octopuses have three hearts.",a:true,exp:"True! Two pump blood to the gills and one pumps it to the rest of the body.",e:"🐙"};
+questions[4]={s:"Lightning never strikes the same place twice.",a:false,exp:"False! Lightning can and does strike the same place repeatedly. The Empire State Building gets hit about 25 times per year.",e:"⚡"};
+questions[5]={s:"A group of flamingos is called a flamboyance.",a:true,exp:"True! A group of flamingos is indeed called a flamboyance. Quite fitting for such colorful birds!",e:"🦩"};
+questions[6]={s:"Goldfish have a 3 second memory.",a:false,exp:"False! Goldfish can actually remember things for months. Scientists have trained them to navigate mazes.",e:"🐟"};
+questions[7]={s:"Venus is the hottest planet in our solar system even though Mercury is closer to the Sun.",a:true,exp:"True! Venus has a thick atmosphere that traps heat making it hotter than Mercury at 462°C.",e:"🪐"};
+questions[8]={s:"Bulls get angry when they see the color red.",a:false,exp:"False! Bulls are colorblind to red. They react to the movement of the cape not its color.",e:"🐂"};
+questions[9]={s:"Bananas are technically berries but strawberries are not.",a:true,exp:"True! Botanically bananas qualify as berries while strawberries are considered accessory fruits.",e:"🍌"};
+questions[10]={s:"Mount Everest is the tallest mountain measured from base to peak.",a:false,exp:"False! Mauna Kea in Hawaii is taller from base to peak at 10,210m. Most of it is underwater.",e:"🏔️"};
+questions[11]={s:"A day on Venus is longer than a year on Venus.",a:true,exp:"True! Venus rotates so slowly that one day takes 243 Earth days while one orbit takes only 225 Earth days.",e:"🌅"};
+questions[12]={s:"Humans swallow an average of 8 spiders per year while sleeping.",a:false,exp:"False! This is a complete myth. Spiders avoid sleeping humans due to vibrations from breathing and heartbeat.",e:"🕷️"};
+questions[13]={s:"Scotland's national animal is the unicorn.",a:true,exp:"True! Scotland has had the unicorn as its national animal since the 12th century. It symbolizes purity and power.",e:"🦄"};
+questions[14]={s:"Cracking your knuckles causes arthritis.",a:false,exp:"False! Studies have shown no connection between knuckle cracking and arthritis. The sound comes from gas bubbles popping.",e:"✊"};
+questions[15]={s:"There are more stars in the universe than grains of sand on all of Earth's beaches.",a:true,exp:"True! Scientists estimate about 70 sextillion stars versus roughly 7.5 quintillion grains of sand.",e:"⭐"};
+questions[16]={s:"Humans share about 60% of their DNA with bananas.",a:true,exp:"True! We share approximately 60% of our DNA with bananas because all life on Earth shares common ancestors.",e:"🧬"};
+questions[17]={s:"The tongue is the strongest muscle in the human body.",a:false,exp:"False! The tongue is not even a single muscle. The masseter (jaw muscle) is considered the strongest relative to size.",e:"👅"};
+questions[18]={s:"Cleopatra lived closer in time to the Moon landing than to the construction of the Great Pyramid.",a:true,exp:"True! The Great Pyramid was built around 2560 BC. Cleopatra lived around 30 BC. Moon landing was 1969 AD.",e:"👸"};
+questions[19]={s:"Eating carrots improves your night vision.",a:false,exp:"False! This myth was spread by British propaganda in WWII to hide their radar technology from enemies.",e:"🥕"};
+questions[20]={s:"A photon of light takes about 8 minutes to travel from the Sun to Earth.",a:true,exp:"True! Light travels at 300,000 km/s and the Sun is about 150 million km away taking roughly 8 minutes 20 seconds.",e:"☀️"};
+questions[21]={s:"Napoleon Bonaparte was extremely short.",a:false,exp:"False! Napoleon was about 5'7 which was average height for his time. The myth came from confusion between French and English measurements.",e:"👤"};
+questions[22]={s:"Cows have best friends and get stressed when separated.",a:true,exp:"True! Research shows cows form strong bonds with certain individuals and show signs of stress when apart.",e:"🐄"};
+questions[23]={s:"Dogs only see in black and white.",a:false,exp:"False! Dogs can see blue and yellow colors. They just can't distinguish between red and green like humans can.",e:"🐕"};
+questions[24]={s:"The Eiffel Tower can grow up to 6 inches taller during summer.",a:true,exp:"True! Thermal expansion causes the iron to expand in heat making the tower grow by about 6 inches in summer.",e:"🗼"};
+questions[25]={s:"Shaving makes hair grow back thicker.",a:false,exp:"False! Shaving cuts hair at its thickest point making it feel coarser but it doesn't actually change hair thickness or growth rate.",e:"💇"};
+questions[26]={s:"Sea otters hold hands while sleeping to avoid drifting apart.",a:true,exp:"True! Sea otters hold hands in groups called rafts. Mothers also wrap their babies in kelp to keep them safe.",e:"🦦"};
+questions[27]={s:"You need to wait 24 hours before reporting someone missing.",a:false,exp:"False! There is no waiting period. Police can take missing person reports immediately and encourage early reporting.",e:"🔍"};
+questions[28]={s:"A cloud can weigh more than a million pounds.",a:true,exp:"True! An average cumulus cloud weighs about 1.1 million pounds. It stays afloat because the water droplets are spread over a huge area.",e:"☁️"};
+questions[29]={s:"Different parts of the tongue taste different flavors.",a:false,exp:"False! The tongue map is a myth. All parts of the tongue can taste all flavors equally well.",e:"👅"};
+questions[30]={s:"Sharks are older than trees.",a:true,exp:"True! Sharks have existed for about 450 million years while trees appeared about 350 million years ago.",e:"🦈"};
+questions[31]={s:"We only have five senses.",a:false,exp:"False! Humans have many more senses including balance temperature pain proprioception hunger and more. Some count over 20.",e:"🖐️"};
+questions[32]={s:"A teaspoon of a neutron star would weigh about 6 billion tons.",a:true,exp:"True! Neutron stars are incredibly dense. A teaspoon of neutron star material would weigh roughly 6 billion tons.",e:"💫"};
+questions[33]={s:"Chameleons change color to match their surroundings.",a:false,exp:"False! Chameleons change color based on mood temperature and communication not to camouflage with surroundings.",e:"🦎"};
+questions[34]={s:"Vending machines kill more people per year than sharks.",a:true,exp:"True! Vending machines kill about 13 people per year in the US while sharks kill about 5 people worldwide.",e:"🦈"};
+questions[35]={s:"Touching a baby bird will make its mother abandon it.",a:false,exp:"False! Most birds have a poor sense of smell and will not abandon their young because of human scent.",e:"🐣"};
+questions[36]={s:"Oxford University is older than the Aztec Empire.",a:true,exp:"True! Oxford started teaching in 1096 while the Aztec Empire was founded in 1428.",e:"🏛️"};
+questions[37]={s:"Sugar makes children hyperactive.",a:false,exp:"False! Multiple studies show no link between sugar and hyperactivity. The excitement of events where sugar is served causes the behavior.",e:"🍬"};
+questions[38]={s:"Butterflies taste with their feet.",a:true,exp:"True! Butterflies have chemoreceptors on their feet that let them taste plants when they land on them.",e:"🦋"};
+questions[39]={s:"Going out with wet hair will make you catch a cold.",a:false,exp:"False! Colds are caused by viruses not cold temperatures or wet hair. However cold weather may weaken immune response slightly.",e:"🤧"};
+questions[40]={s:"The inventor of the Pringles can is buried in one.",a:true,exp:"True! Fredric Baur invented the Pringles can and requested part of his ashes be buried in one when he died in 2008.",e:"🥫"};
+questions[41]={s:"Bats are blind.",a:false,exp:"False! Bats can see quite well. They use echolocation in addition to their vision not as a replacement for it.",e:"🦇"};
+questions[42]={s:"There are more possible chess games than atoms in the observable universe.",a:true,exp:"True! The Shannon number estimates 10^120 possible chess games while there are only about 10^80 atoms in the universe.",e:"♟️"};
+questions[43]={s:"Waking a sleepwalker is dangerous.",a:false,exp:"False! While it may be confusing for the sleepwalker it is not dangerous. It's actually more dangerous to let them continue walking.",e:"🚶"};
+questions[44]={s:"A mantis shrimp can punch with the force of a bullet.",a:true,exp:"True! The mantis shrimp's punch accelerates at 10,400g and can break aquarium glass. One of nature's most powerful punches.",e:"🦐"};
+questions[45]={s:"Reading in dim light ruins your eyesight.",a:false,exp:"False! Dim light can cause eye strain and fatigue but it does not cause permanent damage to your vision.",e:"📖"};
+questions[46]={s:"Astronauts grow up to 2 inches taller in space.",a:true,exp:"True! Without gravity compressing the spine astronauts can grow up to 2 inches taller. They shrink back on Earth.",e:"🧑‍🚀"};
+questions[47]={s:"Eating before swimming causes cramps and drowning.",a:false,exp:"False! While eating may cause minor discomfort there is no evidence that it causes dangerous cramps while swimming.",e:"🏊"};
+questions[48]={s:"The shortest war in history lasted only 38 minutes.",a:true,exp:"True! The Anglo-Zanzibar War of 1896 lasted between 38 and 45 minutes making it the shortest recorded war.",e:"⚔️"};
+questions[49]={s:"Hair and nails continue growing after death.",a:false,exp:"False! Skin dehydrates and retracts after death giving the illusion of growth but no actual growth occurs.",e:"💀"};
+questions[50]={s:"An average person walks the equivalent of three times around the world in a lifetime.",a:true,exp:"True! The average person takes about 100,000 steps per day which adds up to roughly 75,000 miles over a lifetime.",e:"🚶"};
+questions[51]={s:"The Amazon River is the longest river in the world.",a:false,exp:"False! The Nile River in Africa is the longest at 6,650 km. The Amazon is the largest by water volume.",e:"🏞️"};
+questions[52]={s:"Dolphins sleep with one eye open.",a:true,exp:"True! Dolphins shut down one half of their brain at a time keeping one eye open to watch for predators.",e:"🐬"};
+questions[53]={s:"Albert Einstein failed math in school.",a:false,exp:"False! Einstein excelled at math. This myth likely started from a misunderstanding of Swiss grading scales.",e:"🧑‍🔬"};
+questions[54]={s:"A jiffy is an actual unit of time equal to one hundredth of a second.",a:true,exp:"True! In computing and physics a jiffy is a real unit of time. In computing it equals about 10 milliseconds.",e:"⏱️"};
+questions[55]={s:"The five second rule for dropped food is scientifically valid.",a:false,exp:"False! Bacteria can transfer to food instantly upon contact. The five second rule has no scientific basis.",e:"🍕"};
+questions[56]={s:"Crows can recognize and remember human faces.",a:true,exp:"True! Crows can remember faces for years and even teach other crows to recognize specific humans they consider threats.",e:"🐦‍⬛"};
+questions[57]={s:"Vitamin C cures the common cold.",a:false,exp:"False! Vitamin C may slightly reduce cold duration but it does not cure or prevent colds according to research.",e:"🍊"};
+questions[58]={s:"Elephants are the only animals that cannot jump.",a:false,exp:"False! Many animals cannot jump including hippos rhinos and sloths. Elephants are not the only ones.",e:"🐘"};
+questions[59]={s:"Your stomach gets a completely new lining every 3 to 4 days.",a:true,exp:"True! The stomach lining replaces itself every 3-4 days to prevent it from digesting itself with its own acid.",e:"🫁"};
+questions[60]={s:"Ostriches bury their heads in sand when scared.",a:false,exp:"False! Ostriches never bury their heads in sand. They either run away or lie flat on the ground to hide.",e:"🪶"};
+questions[61]={s:"The human nose can detect over 1 trillion different scents.",a:true,exp:"True! Research published in Science journal showed humans can distinguish at least 1 trillion different smells.",e:"👃"};
+questions[62]={s:"Thomas Edison invented the light bulb.",a:false,exp:"False! Edison improved the light bulb but Humphry Davy created the first electric light in 1802. Many others contributed before Edison.",e:"💡"};
+questions[63]={s:"Polar bear fur is actually transparent not white.",a:true,exp:"True! Each hair shaft is hollow and transparent. It appears white because it reflects visible light just like snow.",e:"🐻‍❄️"};
+questions[64]={s:"Sushi means raw fish in Japanese.",a:false,exp:"False! Sushi actually refers to the vinegared rice. Sashimi is the word for raw fish slices.",e:"🍣"};
+questions[65]={s:"The heart of a blue whale is so big a small child could swim through its arteries.",a:true,exp:"True! A blue whale's heart is about the size of a small car and its arteries are wide enough for a small child.",e:"🐋"};
+questions[66]={s:"Humans evolved from chimpanzees.",a:false,exp:"False! Humans and chimps share a common ancestor from millions of years ago. We did not evolve directly from chimps.",e:"🐒"};
+questions[67]={s:"There is a species of jellyfish that is biologically immortal.",a:true,exp:"True! Turritopsis dohrnii can revert to its juvenile stage after reaching maturity making it biologically immortal.",e:"🪼"};
+questions[68]={s:"You lose most of your body heat through your head.",a:false,exp:"False! You lose heat evenly through any exposed part of your body. The head is not special in this regard.",e:"🧢"};
+questions[69]={s:"Russia has a larger surface area than Pluto.",a:true,exp:"True! Russia covers 17.1 million sq km while Pluto has a surface area of only 16.7 million sq km.",e:"🗺️"};
+questions[70]={s:"Dropping a penny from a tall building can kill someone.",a:false,exp:"False! A penny is too light and flat to reach a speed that could kill. Air resistance slows it to a harmless velocity.",e:"🪙"};
+questions[71]={s:"Koalas have fingerprints nearly identical to human fingerprints.",a:true,exp:"True! Koala fingerprints are so similar to human ones that they could potentially confuse crime scene investigators.",e:"🐨"};
+questions[72]={s:"Caffeine dehydrates you.",a:false,exp:"False! While caffeine has mild diuretic effects the water in coffee or tea more than compensates. It does not cause net dehydration.",e:"☕"};
+questions[73]={s:"A group of porcupines is called a prickle.",a:true,exp:"True! The collective noun for a group of porcupines is indeed a prickle. Very fitting name!",e:"🦔"};
+questions[74]={s:"The dark side of the moon is always dark.",a:false,exp:"False! The far side of the moon gets just as much sunlight as the near side. Dark refers to unknown not absence of light.",e:"🌙"};
+questions[75]={s:"Cows kill more people per year than sharks worldwide.",a:true,exp:"True! Cows kill about 22 people per year in the US alone while sharks kill about 5 people worldwide annually.",e:"🐄"};
+questions[76]={s:"Sitting too close to the TV damages your eyes permanently.",a:false,exp:"False! Sitting close may cause temporary eye strain but there is no evidence it causes permanent eye damage.",e:"📺"};
+questions[77]={s:"A day on Mercury is longer than its year.",a:false,exp:"False! A Mercury day is 58.6 Earth days and a Mercury year is 88 Earth days. Unlike Venus its day is shorter than its year.",e:"🪐"};
+questions[78]={s:"Octopuses have blue blood.",a:true,exp:"True! Octopus blood contains copper-based hemocyanin instead of iron-based hemoglobin making their blood blue.",e:"🐙"};
+questions[79]={s:"Lightning is hotter than the surface of the Sun.",a:true,exp:"True! Lightning can reach temperatures of 30,000 Kelvin while the Sun's surface is about 5,778 Kelvin.",e:"⚡"};
+questions[80]={s:"The Sahara Desert is the largest desert on Earth.",a:false,exp:"False! Antarctica is the largest desert by definition. A desert is defined by low precipitation not by heat or sand.",e:"🏜️"};
+questions[81]={s:"Cats have fewer toes on their back paws than their front paws.",a:true,exp:"True! Cats have 5 toes on each front paw but only 4 toes on each back paw totaling 18 toes.",e:"🐱"};
+questions[82]={s:"Swimming right after eating can cause you to drown.",a:false,exp:"False! While you might get a minor cramp there is no documented case of someone drowning because they ate before swimming.",e:"🏊"};
+questions[83]={s:"Hippo milk is actually pink.",a:true,exp:"True! Hippos secrete a red acid and an orange pigment from their skin that mixes with their white milk creating a pink color.",e:"🦛"};
+questions[84]={s:"Humans have more brain cells than stars in the Milky Way.",a:false,exp:"False! The Milky Way has 100-400 billion stars. Humans have about 86 billion brain cells. Stars win!",e:"🌌"};
+questions[85]={s:"A cockroach can live for weeks without its head.",a:true,exp:"True! Cockroaches breathe through tiny holes in their body segments and can survive weeks headless until they die of thirst.",e:"🪳"};
+questions[86]={s:"Glass is a slow-moving liquid.",a:false,exp:"False! Glass is an amorphous solid not a liquid. Old windows are thicker at the bottom due to manufacturing methods not flow.",e:"🪟"};
+questions[87]={s:"The average person eats about 70,000 microplastics per year.",a:true,exp:"True! Research suggests humans consume approximately 70,000 microplastic particles annually through food water and air.",e:"🍽️"};
+questions[88]={s:"Alcohol kills brain cells.",a:false,exp:"False! Moderate alcohol consumption does not kill brain cells. It can damage dendrites which are the connections between neurons.",e:"🍺"};
+questions[89]={s:"Honey is essentially bee vomit.",a:true,exp:"True! Bees collect nectar swallow it into a special stomach partially digest it and regurgitate it to make honey.",e:"🐝"};
+questions[90]={s:"The color orange was named after the fruit not the other way around.",a:true,exp:"True! Before the fruit arrived in Europe the color was simply called red-yellow. The fruit gave the color its name.",e:"🍊"};
+questions[91]={s:"Muscle turns into fat when you stop exercising.",a:false,exp:"False! Muscle and fat are completely different tissues. Muscle shrinks from disuse and fat can increase separately.",e:"💪"};
+questions[92]={s:"There are more trees on Earth than stars in the Milky Way.",a:true,exp:"True! Earth has roughly 3 trillion trees while the Milky Way has 100-400 billion stars.",e:"🌳"};
+questions[93]={s:"Daddy longlegs are the most venomous spiders but their fangs are too small to bite humans.",a:false,exp:"False! Daddy longlegs are not even spiders in most cases and those that are have weak venom that is harmless to humans.",e:"🕷️"};
+questions[94]={s:"Wombat poop is cube shaped.",a:true,exp:"True! Wombats produce cube-shaped droppings due to the way their intestines form the feces. It prevents the poop from rolling away.",e:"🦘"};
+questions[95]={s:"Eating chocolate causes acne.",a:false,exp:"False! Multiple studies have found no direct link between chocolate consumption and acne breakouts.",e:"🍫"};
+questions[96]={s:"The longest hiccupping spree lasted 68 years.",a:true,exp:"True! Charles Osborne hiccupped continuously from 1922 to 1990 approximately 68 years at a rate of 20-40 times per minute.",e:"😮"};
+questions[97]={s:"Goldfish can only grow to fit the size of their bowl.",a:false,exp:"False! Goldfish grow based on genetics food and water quality. In large ponds they can grow over 12 inches long.",e:"🐠"};
+questions[98]={s:"There are more fake flamingos in the world than real ones.",a:true,exp:"True! There are roughly 2-3 million real flamingos worldwide but millions more plastic lawn flamingos exist.",e:"🦩"};
+questions[99]={s:"Dogs wag their tails only when they are happy.",a:false,exp:"False! Dogs wag their tails for many reasons including anxiety fear and excitement. Tail wagging does not always mean happiness.",e:"🐕"};
+var rankTitles=[
+"Gullible Beginner","Easy Target","Lie Believer","Truth Seeker","Fact Checker",
+"Myth Buster","Lie Spotter","Truth Hunter","Fraud Finder","Scam Detector",
+"Lie Radar","Truth Machine","Lie Crusher","Fact Master","Lie Destroyer",
+"Truth Warrior","Lie Eliminator","Fraud Slayer","Truth Champion","Lie Killer",
+"Truth Emperor","Lie Annihilator","Fact God","Truth Legend","Lie Terminator",
+"Truth Overlord","Lie Exterminator","Fact Universe","Truth Dimension","Ultimate Lie Finder"
+];
+
+function getRank(score){
+var i=Math.min(Math.floor(score/3.4),29);
+return rankTitles[i];
+}
+
+var cl=JSON.parse(localStorage.getItem('lieFinderCompleted')||'[]');
+var scores=JSON.parse(localStorage.getItem('lieFinderScores')||'{}');
+var currentLevel=0;
+var totalScore=0;
+var answered=false;
+var timerInterval=null;
+var timeLeft=15;
+var ac=null;
+var musicOn=true;
+var musicInterval=null;
+var beatIndex=0;
+
+function initA(){
+try{
+if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();
+var o=ac.createOscillator();
+var g=ac.createGain();
+o.connect(g);
+g.connect(ac.destination);
+g.gain.setValueAtTime(0,ac.currentTime);
+o.start();
+o.stop(ac.currentTime+0.01);
+}catch(e){}
+}
+
+function playNote(freq,type,dur,vol){
+if(!ac)return;
+try{
+var o=ac.createOscillator();
+var g=ac.createGain();
+o.type=type;
+o.frequency.setValueAtTime(freq,ac.currentTime);
+o.connect(g);
+g.connect(ac.destination);
+g.gain.setValueAtTime(vol,ac.currentTime);
+g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+dur);
+o.start();
+o.stop(ac.currentTime+dur);
+}catch(e){}
+}
+
+function playCorrectSound(){
+playNote(523,'sine',0.1,0.15);
+setTimeout(function(){playNote(659,'sine',0.1,0.15);},100);
+setTimeout(function(){playNote(784,'sine',0.2,0.15);},200);
+}
+
+function playWrongSound(){
+playNote(330,'sine',0.15,0.12);
+setTimeout(function(){playNote(277,'sine',0.3,0.12);},150);
+}
+
+function playTimerWarning(){
+playNote(440,'square',0.05,0.08);
+}
+
+var bassNotes=[98,110,130,146];
+var melodyNotes=[330,392,440,523,587];
+
+function startMusic(){
+if(musicInterval)clearInterval(musicInterval);
+beatIndex=0;
+musicInterval=setInterval(function(){
+if(!musicOn)return;
+var bi=beatIndex%bassNotes.length;
+playNote(bassNotes[bi],'triangle',0.15,0.06);
+if(beatIndex%2===0){
+var mi=(beatIndex/2)%melodyNotes.length;
+playNote(melodyNotes[mi],'sine',0.12,0.04);
+}
+if(beatIndex%2===1){
+if(ac){
+try{
+var bf=ac.createBufferSource();
+var b=ac.createBuffer(1,ac.sampleRate*0.02,ac.sampleRate);
+var d=b.getChannelData(0);
+for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*0.3;
+bf.buffer=b;
+var g=ac.createGain();
+g.gain.setValueAtTime(0.03,ac.currentTime);
+bf.connect(g);
+g.connect(ac.destination);
+bf.start();
+}catch(e){}
+}
+}
+if(beatIndex%4===0){
+if(ac){
+try{
+var bf2=ac.createBufferSource();
+var b2=ac.createBuffer(1,ac.sampleRate*0.04,ac.sampleRate);
+var d2=b2.getChannelData(0);
+for(var j=0;j<d2.length;j++)d2[j]=(Math.random()*2-1)*0.5*Math.exp(-j/(ac.sampleRate*0.01));
+bf2.buffer=b2;
+var g2=ac.createGain();
+g2.gain.setValueAtTime(0.05,ac.currentTime);
+bf2.connect(g2);
+g2.connect(ac.destination);
+bf2.start();
+}catch(e){}
+}
+}
+beatIndex++;
+},190);
+}
+
+function stopMusic(){
+if(musicInterval){clearInterval(musicInterval);musicInterval=null;}
+}
+
+function toggleMusic(){
+musicOn=!musicOn;
+document.getElementById('musicToggle').textContent=musicOn?'🎵 Music ON':'🔇 Music OFF';
+if(musicOn){startMusic();}else{stopMusic();}
+}
+
+function createParticles(){
+var c=document.getElementById('particles');
+c.innerHTML='';
+for(var i=0;i<35;i++){
+var p=document.createElement('div');
+p.className='particle';
+var s=Math.random()*4+2;
+p.style.width=s+'px';
+p.style.height=s+'px';
+p.style.left=Math.random()*100+'%';
+var colors=['rgba(255,0,128,','rgba(255,68,170,','rgba(255,136,204,','rgba(204,0,102,'];
+var rc=colors[Math.floor(Math.random()*colors.length)];
+p.style.background=rc+((Math.random()*0.4)+0.1)+')';
+p.style.animationDuration=(Math.random()*15+10)+'s';
+p.style.animationDelay=(Math.random()*10)+'s';
+c.appendChild(p);
+}
+}
+
+function showPage(id){
+var pages=['homePage','levelPage','gamePage','endPage'];
+for(var i=0;i<pages.length;i++){
+document.getElementById(pages[i]).classList.remove('active');
+}
+document.getElementById(id).classList.add('active');
+}
+
+function calcTotalScore(){
+totalScore=0;
+for(var k in scores){
+if(scores.hasOwnProperty(k)){
+totalScore+=scores[k];
+}
+}
+return totalScore;
+}
+
+function updateHomeStats(){
+document.getElementById('homeCompleted').textContent=cl.length;
+document.getElementById('homeScore').textContent=calcTotalScore();
+}
+
+function showHome(){
+clearTimer();
+showPage('homePage');
+updateHomeStats();
+document.getElementById('musicToggle').style.display='none';
+}
+
+function startGame(){
+initA();
+startMusic();
+document.getElementById('musicToggle').style.display='block';
+showLevels();
+}
+
+function showLevels(){
+clearTimer();
+showPage('levelPage');
+document.getElementById('progCount').textContent=cl.length;
+document.getElementById('progBar').style.width=(cl.length)+'%';
+var grid=document.getElementById('levelsGrid');
+grid.innerHTML='';
+for(var i=0;i<100;i++){
+var btn=document.createElement('button');
+btn.className='level-btn';
+var num=i+1;
+if(cl.indexOf(i)!==-1){
+btn.classList.add('completed');
+btn.innerHTML=num;
+btn.onclick=(function(idx){return function(){playLevel(idx);};})(i);
+}else if(i===0||cl.indexOf(i-1)!==-1){
+btn.classList.add('current');
+btn.innerHTML=num;
+btn.onclick=(function(idx){return function(){playLevel(idx);};})(i);
+}else{
+btn.classList.add('locked');
+btn.innerHTML=num+'<div class="lock-icon">🔒</div>';
+}
+grid.appendChild(btn);
+}
+}
+
+function playLevel(idx){
+currentLevel=idx;
+answered=false;
+showPage('gamePage');
+document.getElementById('gameLevelText').textContent='Level '+(idx+1);
+document.getElementById('gameScore').textContent='Score: '+calcTotalScore();
+document.getElementById('expBox').classList.remove('active');
+document.getElementById('tfButtons').style.display='flex';
+loadStatement(idx);
+startTimer();
+}
+
+function loadStatement(idx){
+var q=questions[idx];
+document.getElementById('sNumber').textContent='Level '+(idx+1)+' of 100';
+document.getElementById('sEmoji').textContent=q.e;
+document.getElementById('sText').textContent=q.s;
+}
+
+function startTimer(){
+timeLeft=15;
+answered=false;
+updateTimerDisplay();
+clearTimer();
+timerInterval=setInterval(function(){
+timeLeft-=0.1;
+if(timeLeft<=0){
+timeLeft=0;
+clearTimer();
+timesUp();
+}
+updateTimerDisplay();
+if(timeLeft<=4&&timeLeft>0&&Math.floor(timeLeft*10)%10===0){
+playTimerWarning();
+}
+},100);
+}
+
+function updateTimerDisplay(){
+var pct=(timeLeft/15)*100;
+var bar=document.getElementById('timerBar');
+var txt=document.getElementById('timerText');
+bar.style.width=pct+'%';
+bar.classList.remove('warning','danger');
+txt.classList.remove('warning','danger');
+if(timeLeft<=4){
+bar.classList.add('danger');
+txt.classList.add('danger');
+}else if(timeLeft<=8){
+bar.classList.add('warning');
+txt.classList.add('warning');
+}
+txt.textContent=Math.ceil(timeLeft);
+}
+
+function clearTimer(){
+if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+}
+
+function checkAnswer(userAnswer){
+if(answered)return;
+answered=true;
+clearTimer();
+var q=questions[currentLevel];
+var trueBtn=document.querySelector('.true-btn');
+var falseBtn=document.querySelector('.false-btn');
+var isCorrect=userAnswer===q.a;
+
+if(isCorrect){
+if(userAnswer===true){
+trueBtn.classList.add('correct');
+}else{
+falseBtn.classList.add('correct');
+}
+playCorrectSound();
+var timeBonus=Math.floor(timeLeft);
+var points=1+timeBonus;
+scores[currentLevel]=points;
+localStorage.setItem('lieFinderScores',JSON.stringify(scores));
+if(cl.indexOf(currentLevel)===-1){
+cl.push(currentLevel);
+localStorage.setItem('lieFinderCompleted',JSON.stringify(cl));
+}
+document.getElementById('gameScore').textContent='Score: '+calcTotalScore();
+showExplanation(true,q);
+}else{
+if(userAnswer===true){
+trueBtn.classList.add('wrong');
+}else{
+falseBtn.classList.add('wrong');
+}
+if(q.a===true){
+trueBtn.classList.add('correct');
+}else{
+falseBtn.classList.add('correct');
+}
+playWrongSound();
+scores[currentLevel]=0;
+localStorage.setItem('lieFinderScores',JSON.stringify(scores));
+if(cl.indexOf(currentLevel)===-1){
+cl.push(currentLevel);
+localStorage.setItem('lieFinderCompleted',JSON.stringify(cl));
+}
+showExplanation(false,q);
+}
+}
+
+function timesUp(){
+if(answered)return;
+answered=true;
+var q=questions[currentLevel];
+if(q.a===true){
+document.querySelector('.true-btn').classList.add('correct');
+}else{
+document.querySelector('.false-btn').classList.add('correct');
+}
+playWrongSound();
+scores[currentLevel]=0;
+localStorage.setItem('lieFinderScores',JSON.stringify(scores));
+if(cl.indexOf(currentLevel)===-1){
+cl.push(currentLevel);
+localStorage.setItem('lieFinderCompleted',JSON.stringify(cl));
+}
+showExplanation(false,q,true);
+}
+
+function showExplanation(correct,q,timeout){
+var box=document.getElementById('expBox');
+var title=document.getElementById('expTitle');
+var text=document.getElementById('expText');
+var next=document.getElementById('expNext');
+document.getElementById('tfButtons').style.display='none';
+
+if(timeout){
+title.textContent='⏰ Time\'s Up!';
+title.style.color='#ff6600';
+}else if(correct){
+title.textContent='✅ Correct! +'+scores[currentLevel]+' pts';
+title.style.color='#00ff88';
+}else{
+title.textContent='❌ Wrong! The answer was '+(q.a?'TRUE':'FALSE');
+title.style.color='#ff4444';
+}
+text.textContent=q.exp;
+
+if(currentLevel>=99){
+next.textContent='🏆 See Results';
+next.onclick=function(){showEnd();};
+}else{
+next.textContent='Next Level ➡️';
+next.onclick=function(){goNext();};
+}
+box.classList.add('active');
+}
+
+function goNext(){
+document.getElementById('expBox').classList.remove('active');
+if(currentLevel>=99){
+showEnd();
+return;
+}
+if((currentLevel+1)%3===0){
+showAd(function(){
+playLevel(currentLevel+1);
+});
+}else{
+playLevel(currentLevel+1);
+}
+}
+
+function resetButtons(){
+var trueBtn=document.querySelector('.true-btn');
+var falseBtn=document.querySelector('.false-btn');
+trueBtn.classList.remove('correct','wrong');
+falseBtn.classList.remove('correct','wrong');
+}
+
+function playLevel(idx){
+resetButtons();
+currentLevel=idx;
+answered=false;
+showPage('gamePage');
+document.getElementById('gameLevelText').textContent='Level '+(idx+1);
+document.getElementById('gameScore').textContent='Score: '+calcTotalScore();
+document.getElementById('expBox').classList.remove('active');
+document.getElementById('tfButtons').style.display='flex';
+loadStatement(idx);
+startTimer();
+}
+
+function showAd(callback){
+document.getElementById('adOverlay').classList.add('active');
+document.getElementById('adOverlay').querySelector('.ad-skip').onclick=function(){
+document.getElementById('adOverlay').classList.remove('active');
+if(callback)callback();
+};
+}
+
+function closeAd(){
+document.getElementById('adOverlay').classList.remove('active');
+}
+
+function showEnd(){
+document.getElementById('expBox').classList.remove('active');
+clearTimer();
+showPage('endPage');
+document.getElementById('endScore').textContent='Score: '+calcTotalScore()+' Points • '+cl.length+'/100 Done';
+document.getElementById('endRank').textContent='🏅 '+getRank(cl.length);
+}
+
+function nextLevel(){
+document.getElementById('popup').classList.remove('active');
+if(currentLevel>=99){
+showEnd();
+return;
+}
+goNext();
+}
+
+function confirmExit(){
+clearTimer();
+showLevels();
+}
+
+createParticles();
+updateHomeStats();
+</script>
+</body>
+</html>
